@@ -171,9 +171,6 @@ export default defineI18nConfig(() => ({
         p4d: 'A direct connection reveals your public IP address to the person you transfer with. Only transfer with people you trust.',
         ipLabel: 'Your IP as this site sees it',
         responsibility: 'You are responsible for the content you send.'
-      },
-      footer: {
-        source: 'Source code'
       }
     },
     de: {
@@ -347,9 +344,6 @@ export default defineI18nConfig(() => ({
         p4d: 'Eine direkte Verbindung zeigt Ihrer Gegenseite Ihre öffentliche IP-Adresse. Übertragen Sie nur mit Personen, denen Sie vertrauen.',
         ipLabel: 'Ihre IP aus Sicht dieser Seite',
         responsibility: 'Sie sind für die gesendeten Inhalte verantwortlich.'
-      },
-      footer: {
-        source: 'Quellcode'
       }
     },
     fr: {
@@ -522,9 +516,6 @@ export default defineI18nConfig(() => ({
         p4d: 'Une connexion directe révèle votre adresse IP publique à votre correspondant. Ne transférez qu’avec des personnes de confiance.',
         ipLabel: 'Votre IP vue par ce site',
         responsibility: 'Vous êtes responsable du contenu que vous envoyez.'
-      },
-      footer: {
-        source: 'Code source'
       }
     }
   }
