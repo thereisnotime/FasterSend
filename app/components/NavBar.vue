@@ -62,8 +62,8 @@ onMounted(() => {
         :to="localePath('/')"
         class="flex items-center gap-2 rounded-lg font-semibold tracking-tight"
       >
-        <img src="/favicon.webp" alt="" class="size-8 rounded-lg" />
-        <span class="text-[1.05rem]">FasterSend</span>
+        <img src="/brand/rso-icon.svg" alt="" class="h-8 w-auto" />
+        <span class="text-[1.05rem] font-bold tracking-tight text-slate-900 dark:text-zinc-50">FasterSend</span>
       </NuxtLink>
 
       <div class="flex-1"></div>

@@ -1,27 +1,54 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/brand/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
   --font-sans:
-    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 }
 
-/* Brand colour: an alias for indigo so it can be swapped in one place */
-@theme inline {
-  --color-primary-50: var(--color-indigo-50);
-  --color-primary-100: var(--color-indigo-100);
-  --color-primary-200: var(--color-indigo-200);
-  --color-primary-300: var(--color-indigo-300);
-  --color-primary-400: var(--color-indigo-400);
-  --color-primary-500: var(--color-indigo-500);
-  --color-primary-600: var(--color-indigo-600);
-  --color-primary-700: var(--color-indigo-700);
-  --color-primary-800: var(--color-indigo-800);
-  --color-primary-900: var(--color-indigo-900);
-  --color-primary-950: var(--color-indigo-950);
+/*
+  RSO palette (rso.dev / toc-branding). The zinc scale is re-pointed at the RSO neutrals so
+  every existing zinc utility follows the brand: dark ground #0a0a0a, cards #161616, borders
+  #2a2a2a, ink #ededed; light ground #fafbfc, borders #e5e7eb, ink #1f2937, headings #0f172a.
+*/
+@theme {
+  --color-zinc-50: #fafbfc;
+  --color-zinc-100: #f1f3f5;
+  --color-zinc-200: #e5e7eb;
+  --color-zinc-300: #d1d5db;
+  --color-zinc-400: #959595;
+  --color-zinc-500: #5b6472;
+  --color-zinc-600: #4b5563;
+  --color-zinc-700: #3a3a3a;
+  --color-zinc-800: #2a2a2a;
+  --color-zinc-900: #161616;
+  --color-zinc-950: #0a0a0a;
+
+  --color-primary-50: #eef7fc;
+  --color-primary-100: #d9ecf7;
+  --color-primary-200: #b4daee;
+  --color-primary-300: #8cc6e6;
+  --color-primary-400: #55abdf;
+  --color-primary-500: #3492b7;
+  --color-primary-600: #2a7ba5;
+  --color-primary-700: #1f6f99;
+  --color-primary-800: #1a5f85;
+  --color-primary-900: #164d6c;
+  --color-primary-950: #0e3347;
+
+  --color-accent: #227db4;
+  --rso-grad: linear-gradient(to right, #2a7ba5, #1f6f99);
+  --rso-grad-hover: linear-gradient(to right, #1f6f99, #1a5f85);
 }
 
 /*
@@ -43,14 +70,38 @@
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 font-sans antialiased;
+  @apply bg-zinc-50 text-zinc-800 font-sans antialiased;
   @apply dark:bg-zinc-950 dark:text-zinc-100;
   margin: 0;
   width: 100%;
   min-height: 100vh;
   overflow-y: auto;
   overflow-x: hidden;
-  font-feature-settings: 'cv11', 'ss01';
+}
+
+h1,
+h2,
+h3 {
+  @apply text-slate-900 dark:text-zinc-50;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: var(--color-primary-400);
+}
+
+.fs-primary {
+  background-color: #2a7ba5;
+  background-image: var(--rso-grad);
+  color: #fff;
+  box-shadow: 0 4px 12px rgb(31 111 153 / 0.25);
+}
+.fs-primary:hover {
+  background-color: #1f6f99;
+  background-image: var(--rso-grad-hover);
 }
 
 body,
@@ -94,8 +145,8 @@ body > * {
 /* Shared building blocks */
 @layer components {
   .fs-card {
-    @apply rounded-2xl border border-zinc-200/80 bg-white/85 shadow-sm shadow-zinc-900/[0.03] backdrop-blur-sm;
-    @apply dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-none;
+    @apply rounded-xl border border-zinc-200 bg-white shadow-sm shadow-zinc-900/[0.03];
+    @apply dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none;
   }
   .fs-muted {
     @apply text-zinc-500 dark:text-zinc-400;
