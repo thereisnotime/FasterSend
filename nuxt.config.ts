@@ -53,7 +53,10 @@ export default defineNuxtConfig({
   app: {
     head: {
       viewport: 'width=device-width, initial-scale=1',
-      link: [{ rel: 'icon', href: '/favicon.webp' }]
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/brand/rso-icon.svg' },
+        { rel: 'icon', href: '/favicon.webp' }
+      ]
     }
   },
 

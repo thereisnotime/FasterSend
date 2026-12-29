@@ -43,7 +43,6 @@ onMounted(() => {
     <main class="flex-1">
       <NuxtPage />
     </main>
-    <AppFooter />
   </div>
   <InstallPWA />
   <DocPanel />
